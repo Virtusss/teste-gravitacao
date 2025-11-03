@@ -12,6 +12,10 @@ import java.lang.NullPointerException
 import javax.imageio.ImageIO
 
 
+/**
+ * The main screen of the simulation.
+ * It handles rendering, game loop, and user input.
+ */
 object Screen : Canvas(), Runnable, MouseListener, KeyListener {
 
     private var earthOnFocus: Boolean = false
@@ -21,7 +25,13 @@ object Screen : Canvas(), Runnable, MouseListener, KeyListener {
 
     private val frame = JFrame(NAME)
 
+    /**
+     * The width of the screen.
+     */
     const val WIDTH = 1280
+    /**
+     * The height of the screen.
+     */
     const val HEIGHT = 1280
     private const val SCALE = 1
     private var isRunning = false
@@ -32,6 +42,9 @@ object Screen : Canvas(), Runnable, MouseListener, KeyListener {
 
     private val cursorImg = BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB)
 
+    /**
+     * Whether the time in the simulation is frozen.
+     */
     var isTimeFrozen = false
 
     private val blankCursor: Cursor = Toolkit.getDefaultToolkit().createCustomCursor(
@@ -79,15 +92,24 @@ object Screen : Canvas(), Runnable, MouseListener, KeyListener {
 
     }
 
+    /**
+     * Starts the simulation.
+     */
     fun start() {
         this.isRunning = true
         Thread(this).start()
     }
 
+    /**
+     * Stops the simulation.
+     */
     fun stop() {
         this.isRunning = false
     }
 
+    /**
+     * The main game loop.
+     */
     override fun run() {
         var lastTime: Long = System.nanoTime()
         var nsPerTick: Double = 1000000000.0/60.0
@@ -197,31 +219,59 @@ object Screen : Canvas(), Runnable, MouseListener, KeyListener {
         bs.show()
     }
 
+    /**
+     * Invoked when the mouse button has been clicked (pressed and released) on a component.
+     * @param e the event to be processed
+     */
     override fun mouseClicked(e: MouseEvent?) {
     }
 
+    /**
+     * Invoked when a mouse button has been pressed on a component.
+     * @param e the event to be processed
+     */
     override fun mousePressed(e: MouseEvent?) {
         wasMousePressed = true
         Camera.isPressed = true
     }
 
+    /**
+     * Invoked when a mouse button has been released on a component.
+     * @param e the event to be processed
+     */
     override fun mouseReleased(e: MouseEvent?) {
 
         wasMousePressed = false
         Camera.isPressed = false
     }
 
+    /**
+     * Invoked when the mouse enters a component.
+     * @param e the event to be processed
+     */
     override fun mouseEntered(e: MouseEvent?) {
     }
 
+    /**
+     * Invoked when the mouse exits a component.
+     * @param e the event to be processed
+     */
     override fun mouseExited(e: MouseEvent?) {
     }
 
+    /**
+     * Invoked when a key has been typed.
+     * @param e the event to be processed
+     */
     override fun keyTyped(e: KeyEvent) {
 
 
     }
 
+    /**
+     * Invoked when a key has been pressed.
+     * @param e the event to be processed
+     */
     override fun keyPressed(e: KeyEvent?) {
         if (e?.keyCode == KeyEvent.VK_SPACE) {
             isTimeFrozen = !isTimeFrozen
@@ -235,15 +285,32 @@ object Screen : Canvas(), Runnable, MouseListener, KeyListener {
         }
     }
 
+    /**
+     * Invoked when a key has been released.
+     * @param e the event to be processed
+     */
     override fun keyReleased(e: KeyEvent?) {
     }
 
 }
 
 
+/**
+ * The camera of the simulation.
+ * It handles the view and its movement.
+ */
 object Camera {
+    /**
+     * The x-coordinate of the camera's position.
+     */
     var x = Screen.WIDTH/2
+    /**
+     * The y-coordinate of the camera's position.
+     */
     var y = Screen.HEIGHT/2
+    /**
+     * Whether the camera is currently being moved by the user.
+     */
     var isPressed = false
 
     var oldMousePosX = 0
@@ -251,10 +318,16 @@ object Camera {
     var newMousePosX = 0
     var newMousePosY = 0
 
+    /**
+     * Updates the camera's position.
+     */
     fun tick() {
         update_pos()
     }
 
+    /**
+     * Updates the camera's position based on the mouse's movement.
+     */
     fun update_pos() {
         //println("Mouse "+Screen.mouseInsideScreenPosX)
         //println("Camera "+this.x)

@@ -10,6 +10,21 @@ import kotlin.math.acos
 import kotlin.math.cos
 import kotlin.math.pow
 
+/**
+ * Represents a celestial body in the simulation.
+ *
+ * @param namePlanet The name of the planet.
+ * @param colourPlanet The color of the planet.
+ * @param radioBody The radius of the body.
+ * @property posX The x-coordinate of the body's position.
+ * @property posY The y-coordinate of the body's position.
+ * @param bodyMass The mass of the body.
+ * @property resultantVelX The x-component of the body's velocity.
+ * @property resultantVelY The y-component of the body's velocity.
+ * @param shouldMove Whether the body should move in the next tick.
+ * @param isMovable Whether the body can be moved by forces.
+ * @param Image The image used to render the body.
+ */
 class Body(
     namePlanet: String,
     colourPlanet: String,
@@ -40,6 +55,9 @@ class Body(
     private var resultantAceY = 0.0
     private var resultantVel = (resultantVelX.pow(2) + resultantVelY.pow(2)).pow(0.5)
 
+    /**
+     * Updates the body's position based on its velocity.
+     */
     fun tick() {
 
         oldPosX = posX
@@ -59,6 +77,11 @@ class Body(
 
     }
 
+    /**
+     * Applies the gravitational force from another body to this body.
+     *
+     * @param other The other body to apply the force from.
+     */
     fun applyForce(other: Body) {
 
         var distance = ((this.posX-other.posX).toDouble().pow(2) + (this.posY-other.posY).toDouble().pow(2)).pow(0.5)
@@ -86,6 +109,11 @@ class Body(
 
     }
 
+    /**
+     * Determines whether the body should move in the next tick to avoid collision.
+     *
+     * @param other The other body to check for collision with.
+     */
     fun shouldMove(other: Body) {
         val hypotenuseAlpha = ((this.posX-other.posX).toDouble().pow(2) + (this.posY-other.posY).toDouble().pow(2)).pow(0.5)
         val sideCosAlpha = (other.posX-this.posX).toDouble()
@@ -103,6 +131,11 @@ class Body(
         shouldMove = hypotenuseAlpha > this.radio+other.radio+resultantVel*directionalVector
     }
 
+    /**
+     * Checks if the mouse cursor is currently over this body.
+     *
+     * @return `true` if the mouse is over the body, `false` otherwise.
+     */
     fun isMouseAboveMe(): Boolean {
         if (mouseInsideScreenPosX+Camera.x-16 < this.posX+this.radio &&
             mouseInsideScreenPosX+Camera.x+16 > this.posX-this.radio &&
@@ -114,6 +147,11 @@ class Body(
         return false
     }
 
+    /**
+     * Renders the body on the screen.
+     *
+     * @param g The Graphics object to use for rendering.
+     */
     fun render(g: Graphics) {
         /*
         if (isMouseAboveMe()) {
